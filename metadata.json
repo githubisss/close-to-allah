@@ -1,0 +1,6 @@
+{
+  "name": "Tasbih — Daily Dhikr & Streak Tracker",
+  "description": "A serene daily dhikr counter and streak tracker for SubhanAllah, Alhamdulillah, Allahu Akbar, and Astaghfirullah with tactile bead ring feedback, daily logs, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-alabaster: #f7f6f2;
+  --color-linen: #efede6;
+  --color-stone-hairline: #e3e0d6;
+  --color-stone-muted: #6e6c63;
+  --color-ink: #17211d;
+  --color-emerald-deep: #14533d;
+  --color-emerald-soft: #e6efe9;
+  --color-brass: #8e6d2f;
+  --color-brass-soft: #f5efe0;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f7f6f2;
+    color: #17211d;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark html,
+  .dark body,
+  html.dark body {
+    background-color: #0d1512;
+    color: #f1f0eb;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  line-height: 1.55;
+}
+
+.sanctuary-backdrop {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(20, 83, 61, 0.045) 0%, transparent 42%),
+    radial-gradient(circle at 84% 78%, rgba(142, 109, 47, 0.04) 0%, transparent 46%);
+}
+
+.dark .sanctuary-backdrop {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(52, 168, 126, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 84% 78%, rgba(200, 168, 95, 0.055) 0%, transparent 46%);
+}
+
+@keyframes tasbih-ripple {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.42;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.animate-tasbih-ripple {
+  animation: tasbih-ripple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tasbih-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-tasbih-pop {
+  animation: tasbih-pop 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tasbih-ripple,
+  .animate-tasbih-pop {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.dhikr-arabic-gold {
+  color: #ffe8a3;
+  -webkit-text-stroke: 1px rgba(48, 28, 12, 0.72);
+  text-shadow:
+    0 2px 10px rgba(48, 24, 10, 0.62),
+    0 0 24px rgba(255, 224, 130, 0.45);
+}
+
+.dhikr-count-gold {
+  -webkit-text-stroke: 0.75px rgba(52, 32, 8, 0.65);
+  text-shadow:
+    0 2px 10px rgba(32, 18, 8, 0.58),
+    0 0 18px rgba(255, 224, 102, 0.4);
+}
+
+.dhikr-sky-text {
+  text-shadow:
+    0 1px 6px rgba(30, 18, 32, 0.62),
+    0 2px 14px rgba(30, 18, 32, 0.38);
+}

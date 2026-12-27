@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner-isolated settings, daily dhikr goals, preferences, and aggregate lifetime total.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Optional friendly display name."
+        },
+        "goals": {
+          "type": "object",
+          "description": "Daily target count for each of the four sacred dhikr phrases."
+        },
+        "preferences": {
+          "type": "object",
+          "description": "Sound, vibration, and auto-advance preferences."
+        },
+        "lifetimeTotal": {
+          "type": "integer",
+          "description": "Total cumulative dhikr recitations recorded across all synced days."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": ["ownerId", "displayName", "goals", "preferences", "lifetimeTotal", "createdAt", "updatedAt"]
+    },
+    "DailyDhikrLog": {
+      "title": "DailyDhikrLog",
+      "description": "Daily dhikr counts for a single calendar date (YYYY-MM-DD).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID owning this daily log."
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO local calendar date key matching the document ID."
+        },
+        "subhanallah": {
+          "type": "integer",
+          "description": "Daily count for SubhanAllah."
+        },
+        "alhamdulillah": {
+          "type": "integer",
+          "description": "Daily count for Alhamdulillah."
+        },
+        "allahuAkbar": {
+          "type": "integer",
+          "description": "Daily count for Allahu Akbar."
+        },
+        "astaghfirullah": {
+          "type": "integer",
+          "description": "Daily count for Astaghfirullah."
+        },
+        "totalCount": {
+          "type": "integer",
+          "description": "Sum of all four phrase counts for this day."
+        },
+        "goalMet": {
+          "type": "boolean",
+          "description": "Whether the user reached their daily goal for all four phrases."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the daily log was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest count update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "subhanallah",
+        "alhamdulillah",
+        "allahuAkbar",
+        "astaghfirullah",
+        "totalCount",
+        "goalMet",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user configuration, goals, and preferences."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyDhikrLog" },
+      "description": "Owner-only daily dhikr records keyed by YYYY-MM-DD."
+    }
+  }
+}
